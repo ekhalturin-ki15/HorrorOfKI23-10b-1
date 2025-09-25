@@ -3,6 +3,6 @@
   GameMode.cpp
   GameStage.cpp
   HorrorOfKI23-10b-1.cpp
-  Player.cpp
+  InputController.cpp
   Создание кода...
   HorrorOfKI23-10b-1.vcxproj -> D:\acmp\HorrorOfKI23-10b-1\x64\Debug\HorrorOfKI23-10b-1.exe

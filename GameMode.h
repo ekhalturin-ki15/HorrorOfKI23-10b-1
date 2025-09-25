@@ -16,13 +16,12 @@ class GameMode
 
 public:
 
-    GameMode() = default;
+    void Init(GameMode* _This);
 
-    void Init(Player* _ptrPl, 
-        GameStage* _ptrGS, InputController* ptrIC);
     // TSubObject
     Player*    ptrPl;    // 8 Байт
     GameStage* ptrGS;
     InputController* ptrIC;
+    GameMode*        This;
 };
 // ctrl K + ctlr D

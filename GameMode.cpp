@@ -3,11 +3,12 @@
 #include "InputController.h"
 #include "Player.h"
 
-void GameMode::Init(Player* _ptrPl, GameStage* _ptrGS, InputController* _ptrIC)
+void GameMode::Init(GameMode* _This)
 {
-    ptrPl = _ptrPl;
-    ptrGS = _ptrGS;
-    ptrIC = _ptrIC;
+    This   = _This;
+    ptrPl  = new Player(This, 6, 12, 2, "Jach");
+    ptrGS  = new GameStage(This);
+    ptrIC  = new InputController(This);
 
     ptrGS->GameLoop();
 }
