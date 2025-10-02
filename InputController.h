@@ -4,14 +4,12 @@
 class GameMode;
 class InputController
 {
-    GameMode* GM;
+    GameMode *GM;
 
-public:
-    std::string sText;
-    int iChose;
+  public:
+    char iChose;
 
-    InputController(GameMode* _GM);
-    void InputInfo();
+    InputController(GameMode *_GM);
 
     void Input();
 };

@@ -1,6 +1,7 @@
 ﻿#include "GameStage.h"
 #include "GameMode.h"
 #include "InputController.h"
+#include "OutputController.h"
 #include "Player.h"
 #include <string>
 
@@ -8,19 +9,17 @@
 
 EStage GameStage::eStage = EStage::GameLoop;
 
-GameStage::GameStage(GameMode* _GM) : GM(_GM)
+GameStage::GameStage(GameMode *_GM)
+    : GM(_GM)
 {
-
-
 }
 
-void GameStage::SetInfo(Player* ptrPl)
+void GameStage::SetInfo(Player *ptrPl)
 {
     sText += "У игрока " + ptrPl->sName + "\n";
     sText += "Здоровье " + std::to_string(ptrPl->iHp) + "\n";
     sText += "Рассудка " + std::to_string(ptrPl->iMind) + "\n";
     sText += LINE;
-
 }
 
 void GameStage::GameLoop()
@@ -40,8 +39,13 @@ void GameStage::GameLoop()
         std::cout.flush();
 
         GM->ptrIC->Input();
-        
 
+        switch (GM->ptrIC->iChose)
+        {
+        case '0':
+            GM->ptrOC->ClearConsoleOutput();
+            break;
+        }
         Clear();
     }
 }
@@ -49,5 +53,4 @@ void GameStage::GameLoop()
 void GameStage::Clear()
 {
     sText = "";
-    GM->ptrIC->sText = "";
 }

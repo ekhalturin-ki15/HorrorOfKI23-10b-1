@@ -1,31 +1,31 @@
 #pragma once
-#include <string>
 #include <memory>
+#include <string>
 
 class GameMode;
 class Player;
 
 enum EStage : __int8
 {
-	GameLoop = 0,
-	GameOver,
-	Size
+    GameLoop = 0,
+    GameOver,
+    Size
 };
 
 class GameStage
 {
-	std::string sText;
+    std::string sText;
 
-	void SetInfo(Player* ptrPl);
+    void SetInfo(Player *ptrPl);
 
-	public:
+  public:
     static EStage eStage;
-    void GameLoop();
-	GameMode* GM;
+    void          GameLoop();
+    GameMode     *GM;
 
-	void Clear();
+    void Clear();
+    void UpdateView();
 
-
-public:
-    GameStage(GameMode* _GM);
+  public:
+    GameStage(GameMode *_GM);
 };

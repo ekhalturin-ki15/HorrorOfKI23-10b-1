@@ -1,21 +1,14 @@
 ﻿#include "InputController.h"
 #include "GameMode.h"
+#include "OutputController.h"
 
-#define LINE "~~~~~~~~~~~~~~~~~~~~~\n"
-
-InputController::InputController(GameMode* _GM) : GM(_GM)
+InputController::InputController(GameMode *_GM)
+    : GM(_GM), iChose()
 {
-}
-
-void InputController::InputInfo()
-{
-    sText += "Для очистки экрана введите '0' \n";
-    sText += "Введите цель атаки \n";
-    sText += LINE;
 }
 
 void InputController::Input()
 {
-    InputInfo();
+    GM->ptrOC->OutputTipToConsole();
     std::cin >> iChose;
 }
